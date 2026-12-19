@@ -1,0 +1,17 @@
+{
+  "name": "srs-engineering-site",
+  "version": "1.0.0",
+  "description": "Local server for the SRS Engineering single-page website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "srs-engineering",
+    "cleanroom",
+    "hvac",
+    "static-site"
+  ],
+  "license": "UNLICENSED"
+}
