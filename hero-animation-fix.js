@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const FRAME_COUNT = 160;
+  const FRAME_COUNT = 139;
   const LOCAL_FALLBACKS = [
     "/hero/v3-2k/poster-d.webp",
     "/img/sectors/real/pharma-real.webp",
@@ -118,7 +118,8 @@
         drawFallback();
       };
       frames[index] = image;
-      image.src = `https://fabtechcleanroom.com/hero/v3-2k/${frameVariant}/${String(index + 1).padStart(4, "0")}.webp`;
+      const sourceFrameNumber = index < 70 ? index + 1 : index + 22;
+      image.src = `https://fabtechcleanroom.com/hero/v3-2k/${frameVariant}/${String(sourceFrameNumber).padStart(4, "0")}.webp`;
     }
 
     function preloadIdle(deadline) {
