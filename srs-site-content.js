@@ -1,6 +1,16 @@
 (function () {
   "use strict";
 
+  const SEO_SITE_ORIGIN_PLACEHOLDER = "https://YOUR_CUSTOM_DOMAIN";
+  function getSiteOrigin() {
+    const configured = window.SRS_SEO_CONFIG && window.SRS_SEO_CONFIG.siteOrigin;
+    const candidate = configured || SEO_SITE_ORIGIN_PLACEHOLDER;
+    if (candidate && !candidate.includes("YOUR_CUSTOM_DOMAIN")) {
+      try { return new URL(candidate).origin; } catch (_) { /* use the current hosting origin */ }
+    }
+    return window.location.origin;
+  }
+
   const apps = [
     "Pharmaceuticals",
     "Biotechnology",
@@ -20,7 +30,7 @@
     ["Ducting & stainless steel accessories", "G.I., stainless steel and aluminium ducting, duct insulation, ladders, crossover benches, cage trolleys, lockers and pallets."]
   ];
 
-  const logo = '<a class="srs-logo" href="#top" aria-label="SRS Engineering home"><img src="/srs-engineering-nav-logo.png" alt="SRS Engineering" width="480" height="78"></a>';
+  const logo = '<a class="srs-logo" href="#top" aria-label="SRS Engineering home"><img src="/srs-engineering-nav-logo.png" alt="SRS Engineering" width="1170" height="195"></a>';
   const navLinks = [
     ["About", "#about"],
     ["Our clients", "#clients"],
@@ -96,93 +106,108 @@
       #top .hj-scrim{background:linear-gradient(to bottom,rgba(8,10,12,.66),rgba(8,10,12,.38) 48%,rgba(8,10,12,.84) 100%)!important}
       #top .srs-hero-copy h1,#top .srs-hero-copy>p:not(.srs-kicker):not(.font-mono){color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.36)}
       @media(max-width:640px){.srs-header-row{gap:10px;padding-left:10px;padding-right:10px}.srs-logo{width:112px}.srs-header-quote{width:40px;min-width:40px;height:40px;padding:0;justify-content:center;gap:0}.srs-header-quote-label{display:none!important}.srs-header-quote span:last-child{font-size:1rem}.srs-mobile summary{color:#f6f8fa!important;background:#0c1b28}.srs-section{padding-left:18px;padding-right:18px}#top .hj-h1{left:0;right:0;width:100%}#top .srs-hero-copy{padding-left:18px;padding-right:18px}}
-      @media(prefers-reduced-motion:reduce){.hj-track{height:800vh!important}.hj-pin{position:sticky!important;height:100lvh!important;overflow:hidden!important}.hj-stage{position:absolute!important;height:100svh!important;max-height:none!important}.hj-content{position:absolute!important;height:100svh!important;padding:0!important;background:transparent!important}.hj-copy{position:absolute!important}.hj-el{opacity:var(--o,0)!important;transform:var(--srs-transform,none)!important;position:absolute!important;translate:none!important}.hj-beats{position:absolute!important;height:auto!important;display:block!important;padding:0!important}.hj-beats>div{display:block!important;height:17rem!important}.hj-beats .hj-el{max-width:44rem!important;text-align:left!important}.hj-ascent-line{position:absolute!important;margin:0 auto!important}.hj-ascent{position:absolute!important;height:100svh!important;bottom:auto!important;padding-top:0!important}.hj-scrim{height:100svh!important;bottom:auto!important}.hj-scrim-ext{display:block!important}.srs-industry-row,.srs-industry-row>*,.srs-industry-row:after{transition:none!important}}
+      .srs-page{--srs-ink:#0c1b28;--srs-blue:#087dbc;--srs-cyan:#16a8e0;--srs-muted:#526575;--srs-line:#dce7ed}
+      .srs-card,.srs-solution-card,.srs-catalog-card,.srs-approach-step,.srs-quote,.srs-contact-row{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease}
+      .srs-card:hover,.srs-solution-card:hover,.srs-catalog-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(16,36,55,.12);border-color:#b8d5e5}
+      .srs-quote:hover,.srs-inquiry-submit:hover{background:#06699f;box-shadow:0 8px 20px rgba(8,125,188,.22);transform:translateY(-2px)}
+      .srs-contact-row:hover{background:rgba(255,255,255,.06);padding-left:8px}
+      .srs-contact-map{width:100%;height:clamp(240px,32vw,390px);border:0;display:block;filter:saturate(.78)}
+      .srs-contact-map-wrap{overflow:hidden;border-top:1px solid rgba(225,239,248,.18);background:#e8eef1}
+      .srs-client-marquee{overflow:hidden;margin-top:30px;padding:5px 0 12px;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);outline:none}
+      .srs-client-marquee:focus-visible{outline:2px solid #9ad8f6;outline-offset:5px}
+      .srs-client-track{display:flex;width:max-content;animation:srs-client-scroll 42s linear infinite}
+      .srs-client-marquee:hover .srs-client-track,.srs-client-marquee:focus .srs-client-track{animation-play-state:paused}
+      .srs-client-logo-group{display:flex;align-items:center;gap:18px;padding-right:18px}
+      .srs-client-logo-card{display:grid;place-items:center;flex:0 0 clamp(190px,22vw,260px);height:116px;padding:15px 20px;overflow:hidden;border:1px solid #e1e7eb;border-radius:15px;background:#fff}
+      .srs-client-logo-card img{display:block;max-width:100%;max-height:82px;width:auto;height:auto;object-fit:contain}
+      @keyframes srs-client-scroll{to{transform:translateX(-50%)}}
+      @media(max-width:767px){.srs-client-logo-group{gap:12px;padding-right:12px}.srs-client-logo-card{flex-basis:174px;height:96px;padding:12px 15px}.srs-client-logo-card img{max-height:68px}}
+      @media(prefers-reduced-motion:reduce){.srs-client-track{animation:none!important}.hj-track{height:800vh!important}.hj-pin{position:sticky!important;height:100lvh!important;overflow:hidden!important}.hj-stage{position:absolute!important;height:100svh!important;max-height:none!important}.hj-content{position:absolute!important;height:100svh!important;padding:0!important;background:transparent!important}.hj-copy{position:absolute!important}.hj-el{opacity:var(--o,0)!important;transform:var(--srs-transform,none)!important;position:absolute!important;translate:none!important}.hj-beats{position:absolute!important;height:auto!important;display:block!important;padding:0!important}.hj-beats>div{display:block!important;height:17rem!important}.hj-beats .hj-el{max-width:44rem!important;text-align:left!important}.hj-ascent-line{position:absolute!important;margin:0 auto!important}.hj-ascent{position:absolute!important;height:100svh!important;bottom:auto!important;padding-top:0!important}.hj-scrim{height:100svh!important;bottom:auto!important}.hj-scrim-ext{display:block!important}.srs-industry-row,.srs-industry-row>*,.srs-industry-row:after,.srs-card,.srs-solution-card,.srs-catalog-card,.srs-approach-step,.srs-quote,.srs-contact-row{transition:none!important}.srs-card:hover,.srs-solution-card:hover,.srs-catalog-card:hover,.srs-quote:hover{transform:none!important}}
     `;
     document.head.appendChild(style);
   }
 
+  function ensureMeta(selector, attribute, key, value) {
+    let element = document.querySelector(selector);
+    if (!element) {
+      element = document.createElement("meta");
+      element.setAttribute(attribute, key);
+      document.head.appendChild(element);
+    }
+    element.setAttribute("content", value);
+    return element;
+  }
+
+  function setStructuredData() {
+    const origin = getSiteOrigin();
+    const organizationId = `${origin}/#organization`;
+    const organization = {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: "SRS Engineering",
+      description: "Design, construction and start-up of clean rooms and associated controlled environments.",
+      url: `${origin}/`,
+      logo: `${origin}/srs-engineering-logo.webp`,
+      email: "srsengineerings17@gmail.com",
+      telephone: "+91 80977 08787",
+      foundingDate: "2017-07",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Bhawani Chowk, B Cabin Road",
+        addressLocality: "Ambernath East",
+        postalCode: "421501",
+        addressCountry: "IN"
+      }
+    };
+    const data = {
+      "@context": "https://schema.org",
+      "@graph": [
+        organization,
+        { "@type": "WebSite", "@id": `${origin}/#website`, name: "SRS Engineering", url: `${origin}/`, publisher: { "@id": organizationId } },
+        { "@type": "Service", name: "Modular cleanroom design and construction", serviceType: "Modular cleanroom design and construction", provider: { "@id": organizationId } },
+        { "@type": "Service", name: "Cleanroom HVAC systems", serviceType: "Cleanroom HVAC design and systems", provider: { "@id": organizationId } },
+        { "@type": "Service", name: "Cleanroom equipment and accessories", serviceType: "Cleanroom equipment and controlled-environment accessories", provider: { "@id": organizationId } }
+      ]
+    };
+    let script = document.querySelector('script[type="application/ld+json"]');
+    if (!script) {
+      script = document.createElement("script");
+      script.type = "application/ld+json";
+      document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(data);
+  }
+
   function setMetadata(title, description) {
     document.title = title;
-    const setMeta = (selector, key, value) => {
-      let element = document.querySelector(selector);
-      if (!element) {
-        element = document.createElement("meta");
-        element.setAttribute(key, selector.includes("property=") ? selector.match(/property="([^"]+)/)[1] : selector.match(/name="([^"]+)/)[1]);
-        document.head.appendChild(element);
-      }
-      element.content = value;
-    };
-    setMeta('meta[name="description"]', "name", description);
-    setMeta('meta[property="og:title"]', "property", title);
-    setMeta('meta[property="og:description"]', "property", description);
-    setMeta('meta[property="og:site_name"]', "property", "SRS Engineering");
-    setMeta('meta[property="og:image"]', "property", `${location.origin}/srs-engineering-logo.webp`);
-    setMeta('meta[name="twitter:title"]', "name", title);
-    setMeta('meta[name="twitter:description"]', "name", description);
+    const origin = getSiteOrigin();
+    const isRootPage = location.pathname === "/" || location.pathname === "/index.html";
+    const canonicalUrl = `${origin}/`;
+    ensureMeta('meta[name="description"]', "name", "description", description);
+    ensureMeta('meta[name="robots"]', "name", "robots", isRootPage ? "index,follow" : "noindex,follow");
+    ensureMeta('meta[property="og:type"]', "property", "og:type", "website");
+    ensureMeta('meta[property="og:title"]', "property", "og:title", title);
+    ensureMeta('meta[property="og:description"]', "property", "og:description", description);
+    ensureMeta('meta[property="og:site_name"]', "property", "og:site_name", "SRS Engineering");
+    ensureMeta('meta[property="og:url"]', "property", "og:url", canonicalUrl);
+    ensureMeta('meta[property="og:image"]', "property", "og:image", `${origin}/srs-engineering-logo.webp`);
+    ensureMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
+    ensureMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
+    ensureMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
+    ensureMeta('meta[name="twitter:image"]', "name", "twitter:image", `${origin}/srs-engineering-logo.webp`);
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = location.origin + "/";
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "SRS Engineering",
-      description: "Design, construction and start-up of clean rooms and associated controlled environments.",
-      email: "info@srsengineerings.com",
-      telephone: ["+91 95033 63354", "+91 80977 07887"],
-      foundingDate: "2016-07",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Bhawani Chowk, B Cabin Road",
-        addressLocality: "Ambernath East",
-        postalCode: "421501",
-        addressCountry: "IN"
-      }
-    };
-    let structured = document.querySelector('script[type="application/ld+json"]');
-    if (!structured) {
-      structured = document.createElement("script");
-      structured.type = "application/ld+json";
-      document.head.appendChild(structured);
-    }
-    structured.textContent = JSON.stringify(schema);
-    document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach((link) => {
-      link.href = `${location.origin}/srs-engineering-mark.png`;
-    });
+    canonical.href = canonicalUrl;
+    document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach((link) => { link.href = `${origin}/srs-engineering-mark.png`; });
+    setStructuredData();
   }
 
   function setOrganizationData() {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "SRS Engineering",
-      description: "Design, construction and start-up of clean rooms and associated controlled environments.",
-      email: "info@srsengineerings.com",
-      telephone: ["+91 95033 63354", "+91 80977 07887"],
-      foundingDate: "2016-07",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Bhawani Chowk, B Cabin Road",
-        addressLocality: "Ambernath East",
-        postalCode: "421501",
-        addressCountry: "IN"
-      }
-    };
-    let structured = document.querySelector('script[type="application/ld+json"]');
-    if (!structured) {
-      structured = document.createElement("script");
-      structured.type = "application/ld+json";
-      document.head.appendChild(structured);
-    }
-    structured.textContent = JSON.stringify(schema);
-    document.querySelectorAll('meta[property="og:site_name"]').forEach((meta) => { meta.content = "SRS Engineering"; });
-    document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]').forEach((meta) => { meta.content = `${location.origin}/srs-engineering-logo.webp`; });
-    document.querySelectorAll('meta[property="og:url"]').forEach((meta) => { meta.content = location.origin + "/"; });
-    document.querySelectorAll('link[rel="canonical"]').forEach((link) => { link.href = location.origin + "/"; });
-    document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach((link) => { link.href = `${location.origin}/srs-engineering-mark.png`; });
+    setStructuredData();
   }
 
   function updateHeader() {
@@ -204,7 +229,7 @@
     footer.dataset.srsFooter = "true";
     footer.removeAttribute("style");
     footer.className = "srs-site-footer";
-    footer.innerHTML = `<div class="srs-footer-main"><div class="srs-footer-branding"><a class="srs-footer-brand" href="#top" aria-label="SRS Engineering home"><img src="/srs-engineering-logo.webp" alt="SRS Engineering, delivering quality and building trust" width="480" height="78"></a><p>Design, construction and start-up of cleanrooms and associated controlled environments.</p><strong class="srs-footer-motto">Delivering quality, building trust.</strong></div><nav class="srs-footer-col" aria-label="Explore"><h2>Explore</h2><a href="#about">About</a><a href="#solutions">Solutions</a><a href="#product-range">Products</a><a href="#industries">Application areas</a><a href="#clients">Our clients</a><a href="#contact">Contact</a></nav><nav class="srs-footer-col" aria-label="Our solutions"><h2>Our solutions</h2><a href="#solutions">Modular cleanrooms</a><a href="#solutions">HVAC systems</a><a href="#product-range">Cleanroom equipment</a><a href="#product-range">Sampling & dispensing</a><a href="#product-range">Sterilizing tunnels</a></nav><div class="srs-footer-col srs-footer-connect"><h2>Connect with SRS</h2><a class="srs-footer-contact-link" href="tel:+918097708787"><svg viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7 9.2a16 16 0 0 0 6 6l1.7-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.5 3.1Z"/></svg>+91 80977 08787</a><a class="srs-footer-contact-link" href="mailto:srsengineerings17@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>srsengineerings17@gmail.com</a><a class="srs-footer-contact-link" href="https://wa.me/918097708787" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8.5 8.5c.5 3 2 4.5 5 6l1.2-1.2 2 .8-.2 1.8c-4.8.8-9.7-4.2-9-8.8l1.8-.3.8 2Z"/></svg>WhatsApp SRS Engineering <span aria-hidden="true">&#8599;</span></a><address>Bhawani Chowk, B Cabin Road<br>Ambernath (East), Mumbai 421501</address></div></div><div class="srs-footer-bottom"><span>&copy; ${new Date().getFullYear()} SRS Engineering. All rights reserved.</span><span>Built on precision &middot; Delivering quality, building trust.</span></div>`;
+    footer.innerHTML = `<div class="srs-footer-main"><div class="srs-footer-branding"><a class="srs-footer-brand" href="#top" aria-label="SRS Engineering home"><img src="/srs-engineering-logo.webp" alt="SRS Engineering, delivering quality and building trust" width="1154" height="207"></a><p>Design, construction and start-up of cleanrooms and associated controlled environments.</p><strong class="srs-footer-motto">Delivering quality, building trust.</strong></div><nav class="srs-footer-col" aria-label="Explore"><h2>Explore</h2><a href="#about">About</a><a href="#solutions">Solutions</a><a href="#product-range">Products</a><a href="#industries">Application areas</a><a href="#clients">Our clients</a><a href="#contact">Contact</a></nav><nav class="srs-footer-col" aria-label="Our solutions"><h2>Our solutions</h2><a href="#solutions">Modular cleanrooms</a><a href="#solutions">HVAC systems</a><a href="#product-range">Cleanroom equipment</a><a href="#product-range">Sampling & dispensing</a><a href="#product-range">Sterilizing tunnels</a></nav><div class="srs-footer-col srs-footer-connect"><h2>Connect with SRS</h2><a class="srs-footer-contact-link" href="tel:+918097708787"><svg viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7 9.2a16 16 0 0 0 6 6l1.7-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.5 3.1Z"/></svg>+91 80977 08787</a><a class="srs-footer-contact-link" href="mailto:srsengineerings17@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>srsengineerings17@gmail.com</a><a class="srs-footer-contact-link" href="https://wa.me/918097708787" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8.5 8.5c.5 3 2 4.5 5 6l1.2-1.2 2 .8-.2 1.8c-4.8.8-9.7-4.2-9-8.8l1.8-.3.8 2Z"/></svg>WhatsApp SRS Engineering <span aria-hidden="true">&#8599;</span></a><address>Bhawani Chowk, B Cabin Road<br>Ambernath (East), Mumbai 421501</address></div></div><div class="srs-footer-bottom"><span>&copy; ${new Date().getFullYear()} SRS Engineering. All rights reserved.</span><span>Built on precision &middot; Delivering quality, building trust.</span></div>`;
   }
 
   function heroBeat(number, title, text) {
@@ -212,7 +237,7 @@
   }
 
   function aboutFeature() {
-    return `<section id="about" class="srs-section srs-about-section"><div class="srs-about-feature"><div class="srs-about-copy"><p class="srs-kicker">Who we are</p><h2>Engineering<br>excellence.<br><span>Quality without<br>compromise.</span></h2><p class="srs-about-lead">We engineer the conditions where critical work can happen with confidence.</p><p>SRS Engineering began operations in July 2016, delivering equipment and services to a wide spectrum of industries and institutions. Our solutions are designed with a focus on saving customers time and money.</p><p>From modular cleanrooms and HVAC systems to specialized equipment and supporting infrastructure, we bring design, construction and start-up together.</p></div><div class="srs-about-visual"><img src="/hero/v3-2k/poster-d.webp" alt="Cleanroom interior"><div class="srs-est-badge"><small>EST.</small><strong>2016</strong><small>SRS ENGINEERING</small></div><div class="srs-quality-card"><small>OUR STANDARD</small><strong>Delivering quality, building trust.</strong><span>✓ &nbsp; OUR FOUNDING PROMISE</span></div></div></div></section>`;
+    return `<section id="about" class="srs-section srs-about-section"><div class="srs-about-feature"><div class="srs-about-copy"><p class="srs-kicker">Who we are</p><h2>Engineering<br>excellence.<br><span>Quality without<br>compromise.</span></h2><p class="srs-about-lead">We engineer the conditions where critical work can happen with confidence.</p><p>SRS Engineering began operations in July 2017, delivering equipment and services to a wide spectrum of industries and institutions. Our solutions are designed with a focus on saving customers time and money.</p><p>From modular cleanrooms and HVAC systems to specialized equipment and supporting infrastructure, we bring design, construction and start-up together.</p></div><div class="srs-about-visual"><img src="/hero/v3-2k/poster-d.webp" alt="Interior of a cleanroom with controlled-environment equipment" width="1248" height="832" loading="lazy" decoding="async"><div class="srs-est-badge"><small>EST.</small><strong>2017</strong><small>SRS ENGINEERING</small></div><div class="srs-quality-card"><small>OUR STANDARD</small><strong>Delivering quality, building trust.</strong><span>✓ &nbsp; OUR FOUNDING PROMISE</span></div></div></div></section>`;
   }
 
   function workingApproachFeature() {
@@ -237,22 +262,21 @@
       <section id="top" class="hj-track relative bg-ink text-paper" aria-label="SRS Engineering cleanroom systems" style="height:800vh">
         <div class="hj-pin sticky top-0 overflow-hidden" style="height:100svh">
           <div class="hj-stage absolute inset-0 overflow-hidden">
-            <picture aria-hidden="true"><img src="/hero/v3-2k/poster-d.webp" alt="" class="absolute inset-0 block h-full w-full object-cover"></picture>
+            <picture aria-hidden="true"><img src="/hero/v3-2k/poster-d.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" class="absolute inset-0 block h-full w-full object-cover"></picture>
             <canvas aria-hidden="true" class="absolute inset-0 block h-full w-full"></canvas>
             <div class="hj-scrim pointer-events-none absolute inset-0" style="background:linear-gradient(to bottom,rgba(8,10,12,.55),rgba(8,10,12,.12) 38%,rgba(8,10,12,.84) 100%)"></div>
             <div class="hj-ascent pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center"><div class="container-x relative w-full text-center"><p class="hj-el hj-ascent-line absolute inset-x-0 mx-auto max-w-[26ch] text-balance font-display text-2xl font-semibold text-white md:text-5xl">Clean rooms for critical work.</p><p class="hj-el hj-ascent-line absolute inset-x-0 mx-auto max-w-[26ch] text-balance font-display text-2xl font-semibold text-white md:text-5xl">Designed, built and started up by SRS Engineering.</p></div></div>
           </div>
           <div class="hj-content absolute inset-x-0 top-0" style="height:100svh"><div class="hj-copy absolute inset-0" style="position:absolute;inset:0">
-            <div class="hj-h1 hj-el container-x absolute inset-x-0 top-[17vh]" style="--o:1;position:absolute;left:0;right:0;top:17vh;z-index:3"><div class="srs-hero-copy"><p class="srs-kicker">Cleanroom & controlled-environment engineering</p><h1 class="mt-4 text-balance font-display text-4xl font-semibold leading-[1.04] tracking-tight md:text-6xl">Cleanroom systems, engineered for critical work</h1><p class="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">SRS Engineering designs, builds and starts up modular cleanrooms, HVAC systems and controlled environments.</p><a class="srs-quote mt-7" href="#contact">Request a quote <span aria-hidden="true">→</span></a><p class="mt-5 font-mono text-[11px] uppercase tracking-[.16em] text-white/65">Operations began July 2016 · Delivering quality, building trust</p></div></div>
+            <div class="hj-h1 hj-el container-x absolute inset-x-0 top-[17vh]" style="--o:1;position:absolute;left:0;right:0;top:17vh;z-index:3"><div class="srs-hero-copy"><p class="srs-kicker">Cleanroom & controlled-environment engineering</p><h1 class="mt-4 text-balance font-display text-4xl font-semibold leading-[1.04] tracking-tight md:text-6xl">Cleanroom systems, engineered for critical work</h1><p class="mt-5 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">SRS Engineering designs, builds and starts up modular cleanrooms, HVAC systems and controlled environments.</p><a class="srs-quote mt-7" href="#contact">Request a quote <span aria-hidden="true">→</span></a><p class="mt-5 font-mono text-[11px] uppercase tracking-[.16em] text-white/65">Operations began July 2017 · Delivering quality, building trust</p></div></div>
           </div></div>
           <div class="hj-beats container-x absolute inset-x-0 bottom-[7vh] md:bottom-[8vh]" style="position:absolute;left:0;right:0;bottom:8vh;z-index:4"><div class="relative h-[14rem] md:h-[17rem]">${beats.map((beat) => heroBeat(...beat)).join("")}</div></div>
           <div class="hj-dots absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col gap-3.5 md:flex">${beats.map(() => '<span data-on="false" class="size-2 rounded-full bg-white/30 transition-all duration-300 data-[on=true]:scale-150 data-[on=true]:bg-[#33a1e0]"></span>').join("")}</div>
         </div>
       </section>
-      ${solutionsFeature()}
-      ${trustFeature()}
       ${aboutFeature()}
-      ${workingApproachFeature()}
+      ${trustFeature()}
+      ${solutionsFeature()}
       ${productsFeature()}
       ${industryFeature()}
       ${contactFeature()}
@@ -260,7 +284,18 @@
   }
 
   function trustFeature() {
-    return `<section id="clients" class="srs-section srs-section-dark"><p class="srs-kicker">Why SRS Engineering</p><h2>Built on experience and accountable delivery</h2><div class="grid grid-cols-1 gap-4 md:grid-cols-3"><article class="rounded-xl border border-white/15 bg-white/5 p-6"><p class="font-mono text-sm uppercase tracking-widest text-[#9ad8f6]">Since 2016</p><h3 class="mt-3 text-xl font-semibold">A decade of focused experience</h3><p class="mt-2 text-sm leading-relaxed text-white/75">Serving industries and institutions with cleanroom and controlled-environment solutions.</p></article><article class="rounded-xl border border-white/15 bg-white/5 p-6"><p class="font-mono text-sm uppercase tracking-widest text-[#9ad8f6]">One coordinated team</p><h3 class="mt-3 text-xl font-semibold">Design through start-up</h3><p class="mt-2 text-sm leading-relaxed text-white/75">Design, construction and system start-up coordinated around your project requirements.</p></article><article class="rounded-xl border border-white/15 bg-white/5 p-6"><p class="font-mono text-sm uppercase tracking-widest text-[#9ad8f6]">Our commitment</p><h3 class="mt-3 text-xl font-semibold">Delivering quality, building trust</h3><p class="mt-2 text-sm leading-relaxed text-white/75">Clear communication and careful delivery for critical environments.</p></article></div></section>`;
+    const clients = [
+      ["indo-amines.png", "Indo Amines Limited"],
+      ["manbro-pharma.png", "Manbro Pharma Pvt. Ltd."],
+      ["ayushree-pharmaceuticals.png", "Ayushree Pharmaceuticals Pvt. Ltd."],
+      ["grindwell-norton.png", "Grindwell Norton Ltd."],
+      ["aqua-pools-indore.png", "Aqua Pools Indore"],
+      ["arca.png", "ARCA"],
+      ["cureworth-drugs.png", "Cureworth Drugs & Intermediates Pvt. Ltd."],
+      ["saint-gobain.png", "Saint-Gobain"]
+    ];
+    const logoCards = (duplicate = false) => clients.map(([image, name]) => `<div class="srs-client-logo-card"><img src="/img/client-logos/${image}" alt="${duplicate ? "" : name}"${duplicate ? ' aria-hidden="true"' : ' loading="lazy"'}></div>`).join("");
+    return `<section id="clients" class="srs-section srs-section-dark"><p class="srs-kicker">Our clients</p><h2>Built on experience and accountable delivery</h2><div class="grid grid-cols-1 gap-4 md:grid-cols-3"><article class="rounded-xl border border-white/15 bg-white/5 p-6"><p class="font-mono text-sm uppercase tracking-widest text-[#9ad8f6]">Since 2017</p><h3 class="mt-3 text-xl font-semibold">Focused experience</h3><p class="mt-2 text-sm leading-relaxed text-white/75">Serving industries and institutions with cleanroom and controlled-environment solutions.</p></article><article class="rounded-xl border border-white/15 bg-white/5 p-6"><p class="font-mono text-sm uppercase tracking-widest text-[#9ad8f6]">One coordinated team</p><h3 class="mt-3 text-xl font-semibold">Design through start-up</h3><p class="mt-2 text-sm leading-relaxed text-white/75">Design, construction and system start-up coordinated around your project requirements.</p></article><article class="rounded-xl border border-white/15 bg-white/5 p-6"><p class="font-mono text-sm uppercase tracking-widest text-[#9ad8f6]">Our commitment</p><h3 class="mt-3 text-xl font-semibold">Delivering quality, building trust</h3><p class="mt-2 text-sm leading-relaxed text-white/75">Clear communication and careful delivery for critical environments.</p></article></div><div class="srs-client-marquee" role="region" aria-label="Client logos" tabindex="0"><div class="srs-client-track"><div class="srs-client-logo-group">${logoCards()}</div><div class="srs-client-logo-group" aria-hidden="true">${logoCards(true)}</div></div></div></section>`;
   }
 
   function aboutPage() {
@@ -269,7 +304,7 @@
 
   function contactFeature() {
     const industries = ["Pharmaceuticals", "Healthcare, pathology & microbiology", "Biotechnology", "Aerospace", "Medical devices", "Microelectronics", "Food & beverages", "Nanotechnology"];
-    return `<section id="contact" class="srs-contact-page"><div class="srs-contact-layout"><section class="srs-contact-info"><div class="srs-contact-kicker">Let's talk about your project</div><h2>Let's build your<br><span>controlled<br>environment.</span></h2><p class="srs-contact-lead">Tell us about your requirements. Our team will be ready to assist you.</p><div class="srs-contact-person"><div class="srs-contact-initials" aria-hidden="true">RB</div><div><small>Your contact</small><strong>Ravindra Borade</strong></div></div><a class="srs-contact-row" href="tel:+918097708787"><span><svg viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7 9.2a16 16 0 0 0 6 6l1.7-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.5 3.1Z"/></svg></span><span><small>Call us</small><strong>+91 80977 08787</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="mailto:srsengineerings17@gmail.com"><span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small><strong>srsengineerings17@gmail.com</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="https://maps.google.com/?q=Bhawani%20Chowk%2C%20B%20Cabin%20Road%2C%20Ambernath%20East%2C%20Maharashtra%20421501%2C%20India" target="_blank" rel="noopener noreferrer"><span><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Visit us</small><strong>Bhawani Chowk, B Cabin Road, Ambernath (East), Mumbai 421501</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a></section><section class="srs-contact-form-side"><div class="srs-contact-form-head"><h2>Project inquiry</h2><a href="https://wa.me/918097708787?text=Hello%20SRS%20Engineering%2C%20I%20have%20a%20project%20inquiry." target="_blank" rel="noopener noreferrer">Reply via WhatsApp <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8.5 8.5c.5 3 2 4.5 5 6l1.2-1.2 2 .8-.2 1.8c-4.8.8-9.7-4.2-9-8.8l1.8-.3.8 2Z"/></svg></a></div><form id="srs-inquiry-form" class="srs-inquiry-form"><div class="srs-inquiry-grid"><div class="srs-field"><label for="srs-full-name">Full name <span class="srs-required">*</span></label><input id="srs-full-name" name="fullName" autocomplete="name" placeholder="Your full name" required></div><div class="srs-field"><label for="srs-company">Company name</label><input id="srs-company" name="company" autocomplete="organization" placeholder="Your organization"></div><div class="srs-field"><label for="srs-mobile">Mobile number <span class="srs-required">*</span></label><input id="srs-mobile" name="mobile" type="tel" autocomplete="tel" placeholder="Your contact number" required></div><div class="srs-field"><label for="srs-email">Email address</label><input id="srs-email" name="email" type="email" autocomplete="email" placeholder="name@company.com"></div><div class="srs-field"><label for="srs-service">Service required</label><select id="srs-service" name="service"><option value="">Select a solution</option><option>Modular cleanroom</option><option>HVAC system</option><option>Cleanroom equipment</option><option>Airflow and dispensing</option><option>Filtration and pass boxes</option><option>Other requirement</option></select></div><div class="srs-field"><label for="srs-industry">Industry</label><select id="srs-industry" name="industry"><option value="">Select your industry</option>${industries.map((item) => `<option>${item}</option>`).join("")}</select></div><div class="srs-field srs-field-full"><label for="srs-location">Project location</label><input id="srs-location" name="location" autocomplete="address-level2" placeholder="City, state or site location"></div><div class="srs-field srs-field-full"><label for="srs-requirements">Project requirements</label><textarea id="srs-requirements" name="requirements" placeholder="Tell us about your project or environment"></textarea></div></div><div class="srs-inquiry-footer"><span class="srs-inquiry-required-note"><span>*</span> Required fields</span><button class="srs-inquiry-submit" type="submit">Send inquiry via WhatsApp <span aria-hidden="true">&#8599;</span></button></div><p class="srs-inquiry-note">Your message opens in WhatsApp so you can review and send it directly to SRS Engineering.</p><p id="srs-inquiry-status" class="srs-inquiry-status" role="status" aria-live="polite"></p></form></section></div></section>`;
+    return `<section id="contact" class="srs-contact-page"><div class="srs-contact-layout"><section class="srs-contact-info"><div class="srs-contact-kicker">Let's talk about your project</div><h2>Let's build your<br><span>controlled<br>environment.</span></h2><p class="srs-contact-lead">Tell us about your project. Our team is ready to help.</p><div class="srs-contact-person"><div class="srs-contact-initials" aria-hidden="true">RB</div><div><small>Your contact</small><strong>Ravindra Borade</strong></div></div><a class="srs-contact-row" href="tel:+918097708787"><span><svg viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7 9.2a16 16 0 0 0 6 6l1.7-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.5 3.1Z"/></svg></span><span><small>Call us</small><strong>+91 80977 08787</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="mailto:srsengineerings17@gmail.com"><span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small><strong>srsengineerings17@gmail.com</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="https://maps.google.com/?q=Bhawani%20Chowk%2C%20B%20Cabin%20Road%2C%20Ambernath%20East%2C%20Maharashtra%20421501%2C%20India" target="_blank" rel="noopener noreferrer"><span><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Visit us</small><strong>Bhawani Chowk, B Cabin Road, Ambernath (East), Mumbai 421501</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a></section><section class="srs-contact-form-side"><div class="srs-contact-form-head"><h2>Project inquiry</h2><a href="https://wa.me/918097708787?text=Hello%20SRS%20Engineering%2C%20I%20have%20a%20project%20inquiry." target="_blank" rel="noopener noreferrer">Reply via WhatsApp <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8.5 8.5c.5 3 2 4.5 5 6l1.2-1.2 2 .8-.2 1.8c-4.8.8-9.7-4.2-9-8.8l1.8-.3.8 2Z"/></svg></a></div><form id="srs-inquiry-form" class="srs-inquiry-form"><div class="srs-inquiry-grid"><div class="srs-field"><label for="srs-full-name">Full name <span class="srs-required">*</span></label><input id="srs-full-name" name="fullName" autocomplete="name" placeholder="Your full name" required></div><div class="srs-field"><label for="srs-company">Company name</label><input id="srs-company" name="company" autocomplete="organization" placeholder="Your organization"></div><div class="srs-field"><label for="srs-mobile">Mobile number <span class="srs-required">*</span></label><input id="srs-mobile" name="mobile" type="tel" autocomplete="tel" placeholder="Your contact number" required></div><div class="srs-field"><label for="srs-email">Email address</label><input id="srs-email" name="email" type="email" autocomplete="email" placeholder="name@company.com"></div><div class="srs-field"><label for="srs-service">Service required</label><select id="srs-service" name="service"><option value="">Select a solution</option><option>Modular cleanroom</option><option>HVAC system</option><option>Cleanroom equipment</option><option>Airflow and dispensing</option><option>Filtration and pass boxes</option><option>Other requirement</option></select></div><div class="srs-field"><label for="srs-industry">Industry</label><select id="srs-industry" name="industry"><option value="">Select your industry</option>${industries.map((item) => `<option>${item}</option>`).join("")}</select></div><div class="srs-field srs-field-full"><label for="srs-location">Project location</label><input id="srs-location" name="location" autocomplete="address-level2" placeholder="City, state or site location"></div><div class="srs-field srs-field-full"><label for="srs-requirements">Project requirements</label><textarea id="srs-requirements" name="requirements" placeholder="Tell us about your project or environment"></textarea></div></div><div class="srs-inquiry-footer"><span class="srs-inquiry-required-note"><span>*</span> Required fields</span><button class="srs-inquiry-submit" type="submit">Send inquiry via WhatsApp <span aria-hidden="true">&#8599;</span></button></div><p class="srs-inquiry-note">Your message opens in WhatsApp so you can review and send it directly to SRS Engineering.</p><p id="srs-inquiry-status" class="srs-inquiry-status" role="status" aria-live="polite"></p></form></section></div><div class="srs-contact-map-wrap"><iframe class="srs-contact-map" title="Map to SRS Engineering in Ambernath" src="https://maps.google.com/maps?q=Bhawani%20Chowk%2C%20B%20Cabin%20Road%2C%20Ambernath%20East%2C%20Maharashtra%20421501%2C%20India&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>`;
   }
 
   function contactPage() {
@@ -305,30 +340,30 @@
 
   function solutionsFeature() {
     const showcase = [
-      ["modular-cleanroom", "Modular cleanroom interiors", "Prefabricated cleanroom spaces with coordinated walls, ceilings, doors and controlled airflow."],
-      ["hvac-air-handling", "HVAC engineering", "Air handling units and ducting designed to support controlled environments."],
-      ["pharma-equipment", "Pharmaceutical equipment", "Cleanroom equipment for controlled production and handling environments."],
-      ["operating-theatre", "Operating theatre solutions", "Controlled-environment systems and airflow solutions for theatre applications."]
+      ["modular-cleanroom", "Modular cleanroom interiors", "Prefabricated cleanroom spaces with coordinated walls, ceilings, doors and controlled airflow.", 1248, 832],
+      ["hvac-air-handling", "HVAC engineering", "Air handling units and ducting designed to support controlled environments.", 1344, 756],
+      ["pharma-equipment", "Pharmaceutical equipment", "Cleanroom equipment for controlled production and handling environments.", 1152, 864],
+      ["operating-theatre", "Operating theatre solutions", "Controlled-environment systems and airflow solutions for theatre applications.", 1152, 864]
     ];
-    return `<section id="solutions" class="srs-section srs-products-showcase"><p class="srs-kicker">Services overview</p><h2>Cleanroom and controlled-environment services</h2><div class="srs-solution-grid">${showcase.map(([image, title, text]) => `<article class="srs-solution-card"><img src="/img/srs-products/${image}.webp" alt="${title}" loading="lazy"><div><h3>${title}</h3><p>${text}</p></div></article>`).join("")}</div></section>`;
+    return `<section id="solutions" class="srs-section srs-products-showcase"><p class="srs-kicker">Services overview</p><h2>Cleanroom and controlled-environment services</h2><div class="srs-solution-grid">${showcase.map(([image, title, text, width, height]) => `<article class="srs-solution-card"><img src="/img/srs-products/${image}.webp" alt="${title}" width="${width}" height="${height}" sizes="(max-width: 767px) 100vw, 50vw" loading="lazy" decoding="async"><div><h3>${title}</h3><p>${text}</p></div></article>`).join("")}</div></section>`;
   }
 
   function productsFeature() {
     const catalog = [
-      ["sterilizing-tunnel.jpg", "Sterilizing & depyrogenating tunnels"],
-      ["horizontal-laminar-flow.jpg", "Horizontal laminar flow workstations"],
-      ["sampling-dispensing-booth.jpg", "Sampling & dispensing booths"],
-      ["unidirectional-airflow.jpg", "Unidirectional airflow systems"],
-      ["dynamic-pass-box.jpg", "Dynamic pass boxes"],
-      ["static-pass-box.jpg", "Static pass boxes"],
-      ["hepa-ulpa-filters.jpg", "HEPA / ULPA filters"],
-      ["prefilters.jpg", "Pre-filters"],
-      ["crossover-bench.jpg", "Stainless steel crossover benches"],
-      ["sliding-window.jpg", "Cleanroom windows"],
-      ["stainless-steel-locker.jpg", "Stainless steel lockers"],
-      ["stainless-steel-pallet.jpg", "Stainless steel pallets"]
+      ["sterilizing-tunnel.webp", "Sterilizing & depyrogenating tunnels"],
+      ["horizontal-laminar-flow.webp", "Horizontal laminar flow workstations"],
+      ["sampling-dispensing-booth.webp", "Sampling & dispensing booths"],
+      ["unidirectional-airflow.webp", "Unidirectional airflow systems"],
+      ["dynamic-pass-box.webp", "Dynamic pass boxes"],
+      ["static-pass-box.webp", "Static pass boxes"],
+      ["hepa-ulpa-filters.webp", "HEPA / ULPA filters"],
+      ["prefilters.webp", "Pre-filters"],
+      ["crossover-bench.webp", "Stainless steel crossover benches"],
+      ["sliding-window.webp", "Cleanroom windows"],
+      ["stainless-steel-locker.webp", "Stainless steel lockers"],
+      ["stainless-steel-pallet.webp", "Stainless steel pallets"]
     ];
-    return `<section class="srs-section srs-product-catalog" id="product-range"><p class="srs-kicker">Products & equipment</p><h2>Equipment for every part of the cleanroom</h2><p class="srs-product-intro">Explore cleanroom equipment, airflow systems, filtration and stainless steel accessories.</p><div class="srs-catalog-grid">${catalog.map(([image, title]) => `<article class="srs-catalog-card"><img src="/img/srs-products/${image}?v=2" alt="${title}" loading="lazy"><h3>${title}</h3></article>`).join("")}</div></section>`;
+    return `<section class="srs-section srs-product-catalog" id="product-range"><p class="srs-kicker">Products & equipment</p><h2>Equipment for every part of the cleanroom</h2><p class="srs-product-intro">Explore cleanroom equipment, airflow systems, filtration and stainless steel accessories.</p><div class="srs-catalog-grid">${catalog.map(([image, title]) => `<article class="srs-catalog-card"><img src="/img/srs-products/${image}?v=2" alt="${title}" width="600" height="420" sizes="(max-width: 560px) 50vw, 25vw" loading="lazy" decoding="async"><h3>${title}</h3></article>`).join("")}</div></section>`;
   }
 
   function productsPage() {
@@ -355,7 +390,7 @@
   }
 
   function noticePage(title, text) {
-    return `<main class="flex-1 srs-page"><section class="srs-section srs-section-dark"><p class="srs-kicker">SRS Engineering</p><h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-6xl">${title}</h1><p class="mt-5 text-lg">${text}</p><a class="srs-quote mt-7" href="/about/index.html">Company profile <span aria-hidden="true">→</span></a><a class="srs-quote ml-3 mt-7" href="#contact">Contact SRS Engineering <span aria-hidden="true">→</span></a></section><section class="srs-section"><h2>Design, construction and start-up</h2><p>SRS Engineering began operations in July 2016 and provides clean rooms and associated controlled environments, modular cleanroom systems, HVAC, equipment and accessories.</p><div class="srs-apps">${apps.map((item) => `<span>${item}</span>`).join("")}</div></section></main>`;
+    return `<main class="flex-1 srs-page"><section class="srs-section srs-section-dark"><p class="srs-kicker">SRS Engineering</p><h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-6xl">${title}</h1><p class="mt-5 text-lg">${text}</p><a class="srs-quote mt-7" href="/about/index.html">Company profile <span aria-hidden="true">→</span></a><a class="srs-quote ml-3 mt-7" href="#contact">Contact SRS Engineering <span aria-hidden="true">→</span></a></section><section class="srs-section"><h2>Design, construction and start-up</h2><p>SRS Engineering began operations in July 2017 and provides clean rooms and associated controlled environments, modular cleanroom systems, HVAC, equipment and accessories.</p><div class="srs-apps">${apps.map((item) => `<span>${item}</span>`).join("")}</div></section></main>`;
   }
 
   function render() {
@@ -376,7 +411,7 @@
     const productPaths = ["/cleanroom-equipment", "/modular-cleanroom", "/modular-cleanrooms", "/air-shower", "/biosafety-cabinet", "/cleanroom-doors", "/epoxy-flooring", "/fume-cabinet", "/fume-hood", "/hepa-filtration", "/laminar-airflow", "/pass-box", "/turnkey-services"];
     const sectionForPath = path.startsWith("/contact") ? "contact" : path.startsWith("/about") ? "about" : path.startsWith("/sectors") ? "industries" : productPaths.some((prefix) => path.startsWith(prefix)) ? "product-range" : "top";
     main.outerHTML = homePage();
-    setMetadata("SRS Engineering | Modular Cleanrooms & HVAC Systems", "SRS Engineering designs, constructs and starts up clean rooms and associated controlled environments. Operations began in July 2016.");
+    setMetadata("SRS Engineering | Modular Cleanrooms, Cleanroom Design & HVAC", "SRS Engineering designs, constructs and starts up modular cleanrooms, cleanroom HVAC systems and associated controlled environments.");
     setupContactForm();
     if (!isHome) history.replaceState(null, "", `/#${sectionForPath}`);
     const target = isHome ? location.hash.slice(1) : sectionForPath;

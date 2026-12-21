@@ -1,0 +1,15 @@
+{
+  "name": "SRS Engineering",
+  "short_name": "SRS Engineering",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#07172a",
+  "icons": [
+    {
+      "src": "/srs-engineering-mark.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
