@@ -32,6 +32,7 @@
 
   const logo = '<a class="srs-logo" href="#top" aria-label="SRS Engineering home"><img src="/srs-engineering-nav-logo.png" alt="SRS Engineering" width="1170" height="195"></a>';
   const navLinks = [
+    ["Home", "#top"],
     ["About", "#about"],
     ["Our clients", "#clients"],
     ["Solutions", "#solutions"],
@@ -59,10 +60,10 @@
       .srs-nav a:hover,.srs-mobile-nav a:hover{color:#33a1e0}.srs-mobile{position:relative}.srs-mobile summary{list-style:none;cursor:pointer;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:9px 12px;font-size:14px;color:#f6f8fa}.srs-mobile summary::-webkit-details-marker{display:none}
       .srs-mobile-nav{position:absolute;right:0;top:calc(100% + 10px);z-index:60;display:grid;gap:14px;min-width:220px;padding:18px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:#111b24;box-shadow:0 18px 48px rgba(0,0,0,.32)}
       .srs-quote{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;background:#087dbc;padding:12px 17px;color:#fff;text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap}
-      @media(min-width:1024px){.srs-nav{display:flex}.srs-mobile{display:none}}
+      @media(min-width:1280px){.srs-nav{display:flex}.srs-mobile{display:none}}
       .srs-page{background:#f5f7f8;color:#18232b}.srs-hero-copy{max-width:720px}.srs-hero-copy h1{font-size:clamp(2.4rem,5.4vw,3.8rem);line-height:1.02}.srs-hero-copy>p:not(.srs-kicker):not(.font-mono){font-size:clamp(1.08rem,2vw,1.25rem);line-height:1.5}.srs-kicker{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9ad8f6}
       body,.srs-page,.srs-header-row,.srs-site-footer{font-family:var(--font-sans,var(--font-geist-sans,ui-sans-serif,system-ui,sans-serif))}body :is(h1,h2,h3,h4,h5,h6,.font-display){font-family:var(--font-grotesk,var(--font-geist-sans,ui-sans-serif,system-ui,sans-serif))}body :is(button,input,select,textarea){font-family:var(--font-sans,var(--font-geist-sans,ui-sans-serif,system-ui,sans-serif))}.srs-kicker,.font-mono{font-family:var(--font-mono,var(--font-geist-mono,ui-monospace,monospace))}
-      .srs-section{padding:76px max(24px,calc((100vw - 1180px)/2));scroll-margin-top:80px}html{scroll-behavior:smooth;scroll-padding-top:80px}.srs-section-dark{background:#0e1720;color:#f6f8fa}.srs-section h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;letter-spacing:-.03em;margin:10px 0 14px}.srs-section p{line-height:1.7;color:inherit;opacity:.82;max-width:760px}
+      .srs-section{padding:76px max(24px,calc((100vw - 1180px)/2));scroll-margin-top:0}html{scroll-behavior:smooth;scroll-padding-top:96px}.srs-section-dark{background:#0e1720;color:#f6f8fa}.srs-section h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;letter-spacing:-.03em;margin:10px 0 14px}.srs-section p{line-height:1.7;color:inherit;opacity:.82;max-width:760px}
       .srs-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin-top:28px}.srs-card{border:1px solid rgba(22,44,58,.12);border-radius:18px;background:#fff;padding:22px;box-shadow:0 12px 30px rgba(24,35,43,.045)}.srs-card h3{font-size:1.05rem;font-weight:700;margin:0 0 9px}.srs-card p{font-size:.92rem;margin:0;color:#40515d}
       .srs-products-showcase,.srs-product-catalog{background:#f5f8fa}.srs-products-showcase h2,.srs-product-catalog h2{font-size:clamp(2rem,3.4vw,2.8rem);margin:10px 0 28px}.srs-solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.srs-solution-card{overflow:hidden;border-radius:18px;background:#fff;border:1px solid #e2e9ed;box-shadow:0 12px 32px rgba(24,35,43,.07)}.srs-solution-card>img{display:block;width:100%;height:clamp(230px,29vw,360px);object-fit:cover}.srs-solution-card>div{padding:20px 22px 22px}.srs-solution-card h3{margin:0 0 8px;font-size:1.25rem;color:#102238}.srs-solution-card p{margin:0;max-width:none;color:#526575;line-height:1.65;opacity:1}.srs-product-catalog{background:#fff}.srs-product-intro{margin:0 0 26px;color:#526575;opacity:1}.srs-catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.srs-catalog-card{overflow:hidden;border-radius:15px;background:#fff;border:1px solid #e2e9ed;box-shadow:0 8px 22px rgba(24,35,43,.045)}.srs-catalog-card img{display:block;width:100%;height:185px;object-fit:contain;padding:5px 8px;background:#fff}.srs-catalog-card h3{font-size:.98rem;line-height:1.35;color:#172b3b;padding:13px 15px 16px;margin:0}
       .srs-client-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:30px}.srs-client-slot{min-height:92px;border:1px solid #e1e7eb;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(24,35,43,.035)}
@@ -122,6 +123,23 @@
       .srs-client-logo-card img{display:block;max-width:100%;max-height:82px;width:auto;height:auto;object-fit:contain}
       @keyframes srs-client-scroll{to{transform:translateX(-50%)}}
       @media(max-width:767px){.srs-client-logo-group{gap:12px;padding-right:12px}.srs-client-logo-card{flex-basis:174px;height:96px;padding:12px 15px}.srs-client-logo-card img{max-height:68px}}
+      .srs-client-marquee{position:relative;mask-image:none}
+      .srs-client-track{animation:none;will-change:transform}
+      .srs-back-to-top{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:#172b3b;color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+      .srs-nav a,.srs-mobile-nav a{min-height:40px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;transition:background-color .18s ease,color .18s ease}
+      .srs-nav a[aria-current="location"],.srs-mobile-nav a[aria-current="location"]{background:rgba(22,168,224,.18);color:#83ddf6;box-shadow:inset 0 -2px #38c8ed}
+      header.is-scrolled .glass-capsule{background:rgba(7,23,36,.99)!important;box-shadow:0 12px 34px rgba(0,0,0,.32)}
+      .srs-inquiry-form [aria-invalid="true"]{border-color:#ff8b8b!important;box-shadow:0 0 0 2px rgba(255,139,139,.24)!important}
+      .srs-field-error{min-height:1.25em;margin:0;color:#ffe0e0;font-size:.82rem;font-weight:600;line-height:1.45}
+      .srs-field input:focus-visible,.srs-field select:focus-visible,.srs-field textarea:focus-visible,.srs-inquiry-submit:focus-visible,.srs-quote:focus-visible,.srs-mobile summary:focus-visible,.srs-nav a:focus-visible,.srs-mobile-nav a:focus-visible,.srs-back-to-top:focus-visible{outline:3px solid #78e2ff;outline-offset:3px}
+      .srs-back-to-top{position:fixed;left:20px;bottom:20px;z-index:80;display:none;width:50px;height:50px;padding:0;border:0;background:#087dbc;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:1.35rem}
+      .srs-back-to-top.is-visible{display:inline-flex}
+      .srs-section:not(.srs-section-dark):not(.srs-about-section):not(.srs-industries-section):not(.srs-products-showcase):not(.srs-product-catalog):not(.srs-approach-section){border-top:1px solid #dce7ed}
+      .srs-product-catalog,.srs-products-showcase{border-top:1px solid #e1e9ee}
+      @media(max-width:767px){.srs-back-to-top{left:12px;bottom:calc(14px + env(safe-area-inset-bottom))}}
+      @media(max-width:640px){.srs-mobile summary,.srs-header-quote{min-height:44px}.srs-header-quote{width:44px;height:44px}.srs-catalog-card img{height:clamp(128px,38vw,170px)}.srs-catalog-card h3{min-height:3.6em}.srs-contact-form-side{padding:22px 18px 26px}.srs-field label{font-size:.9rem}.srs-field input,.srs-field select{min-height:54px}.srs-field textarea{min-height:126px}.srs-inquiry-submit{min-height:56px;font-size:.94rem}}
+      @media(prefers-reduced-motion:reduce){.srs-nav a,.srs-mobile-nav a{transition:none}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
       @media(prefers-reduced-motion:reduce){.srs-client-track{animation:none!important}.hj-track{height:800vh!important}.hj-pin{position:sticky!important;height:100lvh!important;overflow:hidden!important}.hj-stage{position:absolute!important;height:100svh!important;max-height:none!important}.hj-content{position:absolute!important;height:100svh!important;padding:0!important;background:transparent!important}.hj-copy{position:absolute!important}.hj-el{opacity:var(--o,0)!important;transform:var(--srs-transform,none)!important;position:absolute!important;translate:none!important}.hj-beats{position:absolute!important;height:auto!important;display:block!important;padding:0!important}.hj-beats>div{display:block!important;height:17rem!important}.hj-beats .hj-el{max-width:44rem!important;text-align:left!important}.hj-ascent-line{position:absolute!important;margin:0 auto!important}.hj-ascent{position:absolute!important;height:100svh!important;bottom:auto!important;padding-top:0!important}.hj-scrim{height:100svh!important;bottom:auto!important}.hj-scrim-ext{display:block!important}.srs-industry-row,.srs-industry-row>*,.srs-industry-row:after,.srs-card,.srs-solution-card,.srs-catalog-card,.srs-approach-step,.srs-quote,.srs-contact-row{transition:none!important}.srs-card:hover,.srs-solution-card:hover,.srs-catalog-card:hover,.srs-quote:hover{transform:none!important}}
     `;
     document.head.appendChild(style);
@@ -216,10 +234,15 @@
     if (!row || row.dataset.srsHeader === "true") return;
     row.dataset.srsHeader = "true";
     row.classList.add("srs-header-row");
+    header.setAttribute("aria-label", "Site header");
     row.innerHTML = `${logo}
-      <nav class="srs-nav" aria-label="Primary">${navLinks.map(([label, href]) => `<a href="${href}">${label}</a>`).join("")}</nav>
-      <details class="srs-mobile"><summary aria-label="Open menu">Menu</summary><div class="srs-mobile-nav">${navLinks.map(([label, href]) => `<a href="${href}">${label}</a>`).join("")}</div></details>
+      <nav class="srs-nav" aria-label="Primary">${navLinks.map(([label, href]) => `<a href="${href}" data-section-link="${href.slice(1)}">${label}</a>`).join("")}</nav>
+      <details class="srs-mobile"><summary aria-label="Open menu">Menu</summary><nav class="srs-mobile-nav" aria-label="Mobile">${navLinks.map(([label, href]) => `<a href="${href}" data-section-link="${href.slice(1)}">${label}</a>`).join("")}</nav></details>
       <a class="srs-quote srs-header-quote" href="#contact" aria-label="Request an enquiry"><span class="srs-header-quote-label">Request an enquiry</span><span aria-hidden="true">→</span></a>`;
+    const menu = row.querySelector(".srs-mobile");
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) menu.open = false;
+    });
   }
 
   function updateFooter() {
@@ -304,7 +327,7 @@
 
   function contactFeature() {
     const industries = ["Pharmaceuticals", "Healthcare, pathology & microbiology", "Biotechnology", "Aerospace", "Medical devices", "Microelectronics", "Food & beverages", "Nanotechnology"];
-    return `<section id="contact" class="srs-contact-page"><div class="srs-contact-layout"><section class="srs-contact-info"><div class="srs-contact-kicker">Let's talk about your project</div><h2>Let's build your<br><span>controlled<br>environment.</span></h2><p class="srs-contact-lead">Tell us about your project. Our team is ready to help.</p><div class="srs-contact-person"><div class="srs-contact-initials" aria-hidden="true">RB</div><div><small>Your contact</small><strong>Ravindra Borade</strong></div></div><a class="srs-contact-row" href="tel:+918097708787"><span><svg viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7 9.2a16 16 0 0 0 6 6l1.7-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.5 3.1Z"/></svg></span><span><small>Call us</small><strong>+91 80977 08787</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="mailto:srsengineerings17@gmail.com"><span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small><strong>srsengineerings17@gmail.com</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="https://maps.google.com/?q=Bhawani%20Chowk%2C%20B%20Cabin%20Road%2C%20Ambernath%20East%2C%20Maharashtra%20421501%2C%20India" target="_blank" rel="noopener noreferrer"><span><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Visit us</small><strong>Bhawani Chowk, B Cabin Road, Ambernath (East), Mumbai 421501</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a></section><section class="srs-contact-form-side"><div class="srs-contact-form-head"><h2>Project inquiry</h2><a href="https://wa.me/918097708787?text=Hello%20SRS%20Engineering%2C%20I%20have%20a%20project%20inquiry." target="_blank" rel="noopener noreferrer">Reply via WhatsApp <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8.5 8.5c.5 3 2 4.5 5 6l1.2-1.2 2 .8-.2 1.8c-4.8.8-9.7-4.2-9-8.8l1.8-.3.8 2Z"/></svg></a></div><form id="srs-inquiry-form" class="srs-inquiry-form"><div class="srs-inquiry-grid"><div class="srs-field"><label for="srs-full-name">Full name <span class="srs-required">*</span></label><input id="srs-full-name" name="fullName" autocomplete="name" placeholder="Your full name" required></div><div class="srs-field"><label for="srs-company">Company name</label><input id="srs-company" name="company" autocomplete="organization" placeholder="Your organization"></div><div class="srs-field"><label for="srs-mobile">Mobile number <span class="srs-required">*</span></label><input id="srs-mobile" name="mobile" type="tel" autocomplete="tel" placeholder="Your contact number" required></div><div class="srs-field"><label for="srs-email">Email address</label><input id="srs-email" name="email" type="email" autocomplete="email" placeholder="name@company.com"></div><div class="srs-field"><label for="srs-service">Service required</label><select id="srs-service" name="service"><option value="">Select a solution</option><option>Modular cleanroom</option><option>HVAC system</option><option>Cleanroom equipment</option><option>Airflow and dispensing</option><option>Filtration and pass boxes</option><option>Other requirement</option></select></div><div class="srs-field"><label for="srs-industry">Industry</label><select id="srs-industry" name="industry"><option value="">Select your industry</option>${industries.map((item) => `<option>${item}</option>`).join("")}</select></div><div class="srs-field srs-field-full"><label for="srs-location">Project location</label><input id="srs-location" name="location" autocomplete="address-level2" placeholder="City, state or site location"></div><div class="srs-field srs-field-full"><label for="srs-requirements">Project requirements</label><textarea id="srs-requirements" name="requirements" placeholder="Tell us about your project or environment"></textarea></div></div><div class="srs-inquiry-footer"><span class="srs-inquiry-required-note"><span>*</span> Required fields</span><button class="srs-inquiry-submit" type="submit">Send inquiry via WhatsApp <span aria-hidden="true">&#8599;</span></button></div><p class="srs-inquiry-note">Your message opens in WhatsApp so you can review and send it directly to SRS Engineering.</p><p id="srs-inquiry-status" class="srs-inquiry-status" role="status" aria-live="polite"></p></form></section></div><div class="srs-contact-map-wrap"><iframe class="srs-contact-map" title="Map to SRS Engineering in Ambernath" src="https://maps.google.com/maps?q=Bhawani%20Chowk%2C%20B%20Cabin%20Road%2C%20Ambernath%20East%2C%20Maharashtra%20421501%2C%20India&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>`;
+    return `<section id="contact" class="srs-contact-page"><div class="srs-contact-layout"><section class="srs-contact-info"><div class="srs-contact-kicker">Let's talk about your project</div><h2>Let's build your<br><span>controlled<br>environment.</span></h2><p class="srs-contact-lead">Tell us about your project. Our team is ready to help.</p><div class="srs-contact-person"><div class="srs-contact-initials" aria-hidden="true">RB</div><div><small>Your contact</small><strong>Ravindra Borade</strong></div></div><a class="srs-contact-row" href="tel:+918097708787"><span><svg viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7 9.2a16 16 0 0 0 6 6l1.7-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.5 3.1Z"/></svg></span><span><small>Call us</small><strong>+91 80977 08787</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="mailto:srsengineerings17@gmail.com"><span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span><small>Email</small><strong>srsengineerings17@gmail.com</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a><a class="srs-contact-row" href="https://maps.google.com/?q=Bhawani%20Chowk%2C%20B%20Cabin%20Road%2C%20Ambernath%20East%2C%20Maharashtra%20421501%2C%20India" target="_blank" rel="noopener noreferrer"><span><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Visit us</small><strong>Bhawani Chowk, B Cabin Road, Ambernath (East), Mumbai 421501</strong></span><span class="srs-contact-arrow" aria-hidden="true">&#8599;</span></a></section><section class="srs-contact-form-side"><div class="srs-contact-form-head"><h2>Project inquiry</h2><a href="https://wa.me/918097708787?text=Hello%20SRS%20Engineering%2C%20I%20have%20a%20project%20inquiry." target="_blank" rel="noopener noreferrer">Reply via WhatsApp <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8.5 8.5c.5 3 2 4.5 5 6l1.2-1.2 2 .8-.2 1.8c-4.8.8-9.7-4.2-9-8.8l1.8-.3.8 2Z"/></svg></a></div><form id="srs-inquiry-form" class="srs-inquiry-form" novalidate><div class="srs-inquiry-grid"><div class="srs-field"><label for="srs-full-name">Full name <span class="srs-required">*</span></label><input id="srs-full-name" name="fullName" autocomplete="name" placeholder="Your full name" required aria-describedby="srs-full-name-error"><p class="srs-field-error" id="srs-full-name-error"></p></div><div class="srs-field"><label for="srs-company">Company name</label><input id="srs-company" name="company" autocomplete="organization" placeholder="Your organization"></div><div class="srs-field"><label for="srs-mobile">Mobile number <span class="srs-required">*</span></label><input id="srs-mobile" name="mobile" type="tel" autocomplete="tel" pattern="[0-9+(). -]{7,20}" placeholder="Your contact number" required aria-describedby="srs-mobile-error"><p class="srs-field-error" id="srs-mobile-error"></p></div><div class="srs-field"><label for="srs-email">Email address</label><input id="srs-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" aria-describedby="srs-email-error"><p class="srs-field-error" id="srs-email-error"></p></div><div class="srs-field"><label for="srs-service">Service required</label><select id="srs-service" name="service"><option value="">Select a solution</option><option>Modular cleanroom</option><option>HVAC system</option><option>Cleanroom equipment</option><option>Airflow and dispensing</option><option>Filtration and pass boxes</option><option>Other requirement</option></select></div><div class="srs-field"><label for="srs-industry">Industry</label><select id="srs-industry" name="industry"><option value="">Select your industry</option>${industries.map((item) => `<option>${item}</option>`).join("")}</select></div><div class="srs-field srs-field-full"><label for="srs-location">Project location</label><input id="srs-location" name="location" autocomplete="address-level2" placeholder="City, state or site location"></div><div class="srs-field srs-field-full"><label for="srs-requirements">Project requirements</label><textarea id="srs-requirements" name="requirements" placeholder="Tell us about your project or environment"></textarea></div></div><div class="srs-inquiry-footer"><span class="srs-inquiry-required-note"><span>*</span> Required fields</span><button class="srs-inquiry-submit" type="submit">Send inquiry via WhatsApp <span aria-hidden="true">&#8599;</span></button></div><p class="srs-inquiry-note">Your message opens in WhatsApp so you can review and send it directly to SRS Engineering.</p><p id="srs-inquiry-status" class="srs-inquiry-status" role="status" aria-live="polite"></p></form></section></div><div class="srs-contact-map-wrap"><iframe class="srs-contact-map" title="Map to SRS Engineering in Ambernath" src="https://maps.google.com/maps?q=Bhawani%20Chowk%2C%20B%20Cabin%20Road%2C%20Ambernath%20East%2C%20Maharashtra%20421501%2C%20India&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>`;
   }
 
   function contactPage() {
@@ -321,18 +344,136 @@
     document.body.appendChild(controls);
   }
 
+  function updateBackToTop() {
+    if (document.getElementById("srs-back-to-top")) return;
+    const button = document.createElement("button");
+    button.id = "srs-back-to-top";
+    button.className = "srs-back-to-top";
+    button.type = "button";
+    button.setAttribute("aria-label", "Back to top");
+    button.innerHTML = '<span aria-hidden="true">↑</span>';
+    button.addEventListener("click", () => window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+    }));
+    document.body.appendChild(button);
+    const updateVisibility = () => button.classList.toggle("is-visible", window.scrollY > 600);
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+  }
+
+  function setupNavigation() {
+    const header = document.querySelector("header");
+    const links = Array.from(document.querySelectorAll("[data-section-link]"));
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    if (!header || !links.length || !sections.length) return;
+    let ticking = false;
+    const update = () => {
+      const marker = window.scrollY + header.getBoundingClientRect().height + 100;
+      let activeId = sections[0].id;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top + window.scrollY <= marker) activeId = section.id;
+      }
+      links.forEach((link) => {
+        if (link.dataset.sectionLink === activeId) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+      ticking = false;
+    };
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("hashchange", requestUpdate);
+    requestUpdate();
+  }
+
+  function setupClientCarousel() {
+    const carousel = document.querySelector(".srs-client-marquee");
+    const track = carousel && carousel.querySelector(".srs-client-track");
+    const group = track && track.querySelector(".srs-client-logo-group");
+    if (!carousel || !track || !group) return;
+    let offset = 0;
+    let frame = 0;
+    let lastTime = 0;
+    let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const renderOffset = () => {
+      const loopWidth = group.getBoundingClientRect().width;
+      if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    };
+    const stop = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
+    };
+    const animate = (time) => {
+      if (paused) return;
+      if (lastTime) offset += (time - lastTime) * 0.05;
+      lastTime = time;
+      renderOffset();
+      frame = window.requestAnimationFrame(animate);
+    };
+    const setPaused = (shouldPause) => {
+      paused = shouldPause;
+      if (paused) stop();
+      else if (!frame) frame = window.requestAnimationFrame(animate);
+    };
+    carousel.addEventListener("mouseenter", () => setPaused(true));
+    carousel.addEventListener("mouseleave", () => setPaused(false));
+    carousel.addEventListener("focusin", () => setPaused(true));
+    carousel.addEventListener("focusout", (event) => {
+      if (!carousel.contains(event.relatedTarget)) setPaused(false);
+    });
+    window.addEventListener("resize", renderOffset);
+    renderOffset();
+    if (!paused) frame = window.requestAnimationFrame(animate);
+  }
+
   function setupContactForm() {
     const form = document.getElementById("srs-inquiry-form");
     if (!form || form.dataset.bound === "true") return;
     form.dataset.bound = "true";
+    const status = document.getElementById("srs-inquiry-status");
+    const validateField = (field) => {
+      const message = field.validity.valueMissing
+        ? "Please complete this required field."
+        : field.validity.typeMismatch
+          ? "Enter a valid email address."
+          : field.validity.patternMismatch
+            ? "Enter a valid phone number using digits and common phone symbols."
+            : "";
+      field.setAttribute("aria-invalid", String(Boolean(message)));
+      const error = field.id && document.getElementById(`${field.id}-error`);
+      if (error) error.textContent = message;
+      return !message;
+    };
+    form.querySelectorAll("input,select,textarea").forEach((field) => {
+      field.addEventListener("blur", () => {
+        if (field.value || field.required || field.getAttribute("aria-invalid") === "true") validateField(field);
+      });
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true") validateField(field);
+      });
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      const fieldsToValidate = Array.from(form.querySelectorAll("input,select,textarea"));
+      const invalid = fieldsToValidate.filter((field) => !validateField(field));
+      if (invalid.length) {
+        status.textContent = "Please correct the highlighted fields before continuing.";
+        invalid[0].focus();
+        return;
+      }
       const data = new FormData(form);
       const fields = [["Name", "fullName"], ["Company", "company"], ["Mobile", "mobile"], ["Email", "email"], ["Service required", "service"], ["Industry", "industry"], ["Project location", "location"], ["Project requirements", "requirements"]];
       const message = ["Hello SRS Engineering, I have a project inquiry.", ...fields.filter(([, key]) => String(data.get(key) || "").trim()).map(([label, key]) => `${label}: ${String(data.get(key)).trim()}`)].join("\n");
       const url = `https://wa.me/918097708787?text=${encodeURIComponent(message)}`;
       const opened = window.open(url, "_blank");
-      const status = document.getElementById("srs-inquiry-status");
       if (opened) { opened.opener = null; status.textContent = "Your inquiry is ready in WhatsApp. Review it there and tap Send."; }
       else window.location.href = url;
     });
@@ -413,6 +554,9 @@
     main.outerHTML = homePage();
     setMetadata("SRS Engineering | Modular Cleanrooms, Cleanroom Design & HVAC", "SRS Engineering designs, constructs and starts up modular cleanrooms, cleanroom HVAC systems and associated controlled environments.");
     setupContactForm();
+    setupNavigation();
+    setupClientCarousel();
+    updateBackToTop();
     if (!isHome) history.replaceState(null, "", `/#${sectionForPath}`);
     const target = isHome ? location.hash.slice(1) : sectionForPath;
     if (target) window.setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
